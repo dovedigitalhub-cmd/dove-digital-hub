@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dove Digital Hub — Stop Guessing. Start Selling.</title>
+<meta name="description" content="Dove Digital Hub engineers Meta, Google & TikTok ads that generate high-quality leads and turn them into paying customers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000000;
+    --black-soft:#0a0a0a;
+    --ink:#ffffff;
+    --muted:#9a9a9a;
+    --gold:#FBBE16;
+    --gold-soft:#FCD34D;
+    --border:#1b1b1b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--black);
+    color:var(--ink);
+    font-family:'Manrope',system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;font-weight:700;line-height:1.02;letter-spacing:-0.02em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(0,0,0,0.82);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .wordmark{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:0.04em}
+  .wordmark span{color:var(--gold)}
+  .nav-links{display:flex;gap:36px;align-items:center}
+  .nav-links a{font-size:14px;color:var(--muted);transition:color .15s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{background:var(--gold);color:#000;font-weight:700;padding:11px 22px;border-radius:999px;font-size:14px;transition:background .15s}
+  .nav-cta:hover{background:var(--gold-soft)}
+
+  /* HERO */
+  .hero{padding:120px 0 90px;border-bottom:1px solid var(--border)}
+  .kicker{font-family:'Space Grotesk',sans-serif;letter-spacing:0.42em;font-size:13px;color:var(--gold);text-transform:uppercase;margin-bottom:28px}
+  .hero h1{font-size:clamp(56px,10vw,140px);text-transform:uppercase}
+  .hero h1 .line{display:block}
+  .hero h1 .gold{color:var(--gold)}
+  .hero-sub{max-width:600px;margin-top:34px;font-size:20px;color:var(--muted);line-height:1.65}
+  .hero-actions{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:16px 30px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .12s,background .15s,opacity .15s}
+  .btn-gold{background:var(--gold);color:#000}
+  .btn-gold:hover{background:var(--gold-soft)}
+  .btn-ghost{border:1px solid #2c2c2c;color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn:active{transform:scale(0.97)}
+
+  /* MANIFESTO */
+  .manifesto{padding:110px 0;border-bottom:1px solid var(--border)}
+  .manifesto p{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(30px,4.6vw,60px);line-height:1.12;letter-spacing:-0.02em}
+  .manifesto p .dim{color:#3a3a3a}
+  .manifesto p .gold{color:var(--gold)}
+
+  /* SERVICES */
+  .services{padding:120px 0;border-bottom:1px solid var(--border)}
+  .sec-label{font-family:'Space Grotesk',sans-serif;letter-spacing:0.4em;font-size:13px;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+  .sec-title{font-size:clamp(36px,5vw,64px);margin-bottom:64px}
+  .svc{border-top:1px solid var(--border);padding:34px 0;display:grid;grid-template-columns:80px 1fr auto;gap:24px;align-items:baseline;transition:padding .2s}
+  .svc:last-child{border-bottom:1px solid var(--border)}
+  .svc .num{font-family:'Space Grotesk',sans-serif;color:#3a3a3a;font-size:16px;font-weight:500}
+  .svc h3{font-size:clamp(24px,3.4vw,42px);text-transform:uppercase}
+  .svc p{color:var(--muted);margin-top:8px;max-width:560px}
+  .svc .tag{color:var(--gold);font-size:14px;font-weight:600;white-space:nowrap;padding-top:6px}
+  .svc:hover{padding-left:14px}
+  .svc:hover h3{color:var(--gold)}
+
+  /* METHOD */
+  .method{padding:120px 0;border-bottom:1px solid var(--border)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--border)}
+  .step{padding:36px 24px 36px 0;border-right:1px solid var(--border)}
+  .step:last-child{border-right:none}
+  .step .s-num{font-family:'Space Grotesk',sans-serif;font-size:40px;color:var(--gold);font-weight:700}
+  .step h4{font-family:'Space Grotesk',sans-serif;font-size:20px;margin-top:12px;text-transform:uppercase}
+  .step p{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+
+  /* WHY */
+  .why{padding:120px 0;border-bottom:1px solid var(--border)}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+  .why-cell{background:var(--black);padding:56px 48px}
+  .why-cell h3{font-size:clamp(28px,3vw,40px);text-transform:uppercase;margin-bottom:14px}
+  .why-cell p{color:var(--muted);font-size:17px}
+
+  /* CTA */
+  .cta{padding:140px 0;text-align:center}
+  .cta h2{font-size:clamp(44px,8vw,110px);text-transform:uppercase}
+  .cta h2 .gold{color:var(--gold)}
+  .cta p{color:var(--muted);font-size:20px;margin:24px 0 40px}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:56px 0 40px}
+  .foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:center}
+  .foot .brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px}
+  .foot .brand span{color:var(--gold)}
+  .foot .tagline{color:var(--muted);letter-spacing:0.3em;font-size:12px;text-transform:uppercase;margin-top:6px}
+  .foot-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+  .foot-links a:hover{color:var(--gold)}
+
+  @media(max-width:720px){
+    .nav-links a:not(.nav-cta){display:none}
+    .svc{grid-template-columns:40px 1fr;grid-template-rows:auto auto}
+    .svc .tag{grid-column:2}
+    .why-grid{grid-template-columns:1fr}
+    .step{border-right:none;border-bottom:1px solid var(--border)}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="#">DOVE <span>DIGITAL</span> HUB</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#method">Method</a>
+      <a href="#why">Why Us</a>
+      <a class="nav-cta" href="#contact">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Meta · Google · TikTok Ads</div>
+    <h1>
+      <span class="line">Stop Guessing.</span>
+      <span class="line gold">Start Selling.</span>
+    </h1>
+    <p class="hero-sub">Dove Digital Hub engineers ad campaigns that generate high-quality leads — then turns those leads into paying customers. No vanity metrics. No guesswork. Just results you can bank.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#contact">Book a Free Strategy Call</a>
+      <a class="btn btn-ghost" href="#method">See How We Work</a>
+    </div>
+  </div>
+</header>
+
+<section class="manifesto">
+  <div class="wrap">
+    <p>
+      <span class="dim">Most businesses run one ad and pray.</span>
+      We run tests. We read the data. <span class="gold">We scale what sells.</span>
+    </p>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-label">What we do</div>
+    <h2 class="sec-title">Engineered to convert.</h2>
+
+    <div class="svc">
+      <span class="num">01</span>
+      <div><h3>Meta Ads</h3><p>Facebook &amp; Instagram campaigns built to capture attention and turn scrollers into buyers.</p></div>
+      <span class="tag">Facebook · Instagram</span>
+    </div>
+    <div class="svc">
+      <span class="num">02</span>
+      <div><h3>Google Ads</h3><p>Reach people actively searching for what you sell. High-intent traffic, captured at the moment of need.</p></div>
+      <span class="tag">Search · Display</span>
+    </div>
+    <div class="svc">
+      <span class="num">03</span>
+      <div><h3>TikTok Ads</h3><p>Short-form creative that earns attention — and sends it straight to your offer.</p></div>
+      <span class="tag">Short-form video</span>
+    </div>
+    <div class="svc">
+      <span class="num">04</span>
+      <div><h3>Brand Visibility</h3><p>Position your business so the right people see it — and remember it.</p></div>
+      <span class="tag">Positioning</span>
+    </div>
+    <div class="svc">
+      <span class="num">05</span>
+      <div><h3>Lead Follow-up Systems</h3><p>Leads mean nothing if nobody follows up. We build the system that closes them.</p></div>
+      <span class="tag">Close more</span>
+    </div>
+    <div class="svc">
+      <span class="num">06</span>
+      <div><h3>Training</h3><p>Learn to run profitable ads yourself. We teach business owners how to grow online.</p></div>
+      <span class="tag">Learn. Grow. Earn.</span>
+    </div>
+  </div>
+</section>
+
+<section class="method" id="method">
+  <div class="wrap">
+    <div class="sec-label">The method</div>
+    <h2 class="sec-title">We don't guess. We test.</h2>
+    <div class="steps">
+      <div class="step"><span class="s-num">1</span><h4>Audit</h4><p>We dissect your market, offer and current ads.</p></div>
+      <div class="step"><span class="s-num">2</span><h4>Strategy</h4><p>One clear objective. One clear target audience.</p></div>
+      <div class="step"><span class="s-num">3</span><h4>Launch</h4><p>Creative, copy and targeting — built to convert.</p></div>
+      <div class="step"><span class="s-num">4</span><h4>Test</h4><p>Hooks, offers, audiences. Change one thing at a time.</p></div>
+      <div class="step"><span class="s-num">5</span><h4>Scale</h4><p>Pour budget into what the data says works.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-label">Why Dove Digital Hub</div>
+    <h2 class="sec-title">Data decides. Not opinion.</h2>
+    <div class="why-grid">
+      <div class="why-cell"><h3>One ad can't speak to everyone</h3><p>Different buyers need different messages. We test hooks, creatives and offers until the data tells us what converts.</p></div>
+      <div class="why-cell"><h3>Leads, not likes</h3><p>We optimise for the numbers that matter — quality leads and closed sales — not vanity metrics.</p></div>
+      <div class="why-cell"><h3>Built for Nigerian business</h3><p>We know this market: what your audience responds to, what they pay, and what actually closes.</p></div>
+      <div class="why-cell"><h3>We train, not just run</h3><p>We don't keep you dependent. We teach you the system so your business grows with or without us.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <h2>Stop guessing.<br><span class="gold">Start selling.</span></h2>
+    <p>Tell us what you sell. We'll show you how to sell more of it.</p>
+    <a class="btn btn-gold" href="mailto:dovedigitalhub@gmail.com">Book a Free Strategy Call</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="brand">DOVE <span>DIGITAL</span> HUB</div>
+      <div class="tagline">Learn · Grow · Earn</div>
+    </div>
+    <div class="foot-links">
+      <a href="mailto:dovedigitalhub@gmail.com">dovedigitalhub@gmail.com</a>
+      <a href="#services">Services</a>
+      <a href="#method">Method</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
