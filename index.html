@@ -73,6 +73,8 @@
   .btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 24px -8px rgba(37,211,102,.5)}
   .btn-wa:hover{filter:brightness(1.06)}
   .nav-cta{padding:10px 20px;font-size:14px;border-radius:10px}
+  .nav-links a.nav-cta{color:#0a0a0c}
+  .nav-links a.nav-cta:hover{color:#0a0a0c}
 
   /* --- HERO --- */
   .hero{padding:96px 0 72px;text-align:center}
@@ -189,6 +191,12 @@
     *{transition:none!important;animation:none!important}
     .reveal{opacity:1;transform:none}
     html{scroll-behavior:auto}
+  }
+
+  @media(max-width:560px){
+    .nav-inner{gap:10px}
+    .wordmark{font-size:15px;gap:8px}
+    .nav-cta{padding:8px 12px;font-size:13px;border-radius:9px;min-height:40px}
   }
 </style>
 </head>
