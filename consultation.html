@@ -84,6 +84,14 @@
   .qa h4{font-size:16px;margin-bottom:6px}
   .qa p{font-size:14px;color:var(--muted)}
   .bank{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid rgba(251,190,22,.35);border-radius:18px;padding:6px 26px}
+  .rform{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:26px}
+  .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font-size:13px;color:var(--muted);font-weight:500}
+  .field input,.field textarea{background:#0d0d11;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font-family:inherit;font-size:15px;width:100%;resize:vertical}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+  .rnote{font-size:12.5px;color:var(--muted);margin-top:12px}
+  .rmsg{margin-top:10px;font-size:14px;color:var(--gold);min-height:20px}
   .bank-row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;flex-wrap:wrap}
   .bank-row span{color:var(--muted)}
   .bank-row b{font-family:'Sora',sans-serif;font-weight:600;letter-spacing:.02em}
@@ -111,6 +119,7 @@
   @media(max-width:640px){
     .grid3{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
+    .rgrid{grid-template-columns:1fr}
     section{padding:60px 0}
     .hero{padding:64px 0 40px}
   }
@@ -320,6 +329,33 @@
   </div>
 </section>
 
+<section id="request" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">Request a training</div>
+      <h2 class="sec-title">Tell us the training you want — we'll get back to you.</h2>
+      <p class="sec-sub">Fill in your details and what you want to learn. When you submit, your request goes straight to our email and opens WhatsApp so it reaches us there too.</p>
+    </div>
+    <form id="requestForm" class="rform reveal" action="https://formsubmit.co/ajax/02d69553c5759d38a55b8eaafb04e203" method="POST">
+      <div class="rgrid">
+        <div class="field"><label for="rname">Full name *</label><input id="rname" name="name" type="text" required placeholder="Your full name"></div>
+        <div class="field"><label for="remail">Email address *</label><input id="remail" name="email" type="email" required placeholder="you@email.com"></div>
+        <div class="field"><label for="rphone">Phone / WhatsApp number *</label><input id="rphone" name="phone" type="tel" required placeholder="+234 800 000 0000"></div>
+        <div class="field"><label for="rcompany">Company / business details</label><input id="rcompany" name="company" type="text" placeholder="Company name, role, city"></div>
+      </div>
+      <div class="field"><label for="rwant">What training do you want? *</label><textarea id="rwant" name="training_wanted" rows="4" required placeholder="e.g. How to run Meta ads myself, AI content creation, WhatsApp sales follow-up, AI agent setup..."></textarea></div>
+      <div class="field"><label for="rhow">How do you want the training? *</label><textarea id="rhow" name="training_format" rows="3" required placeholder="e.g. Physical, at my office in Lagos; online; for 5 of my staff; weekends..."></textarea></div>
+      <input type="hidden" name="_subject" value="New training request — Dove Digital Hub website">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" style="display:none">
+      <button class="btn btn-gold" type="submit" id="rsubmit">Submit request</button>
+      <p class="rnote">By submitting you agree to be contacted about your request. Your details are used only for this enquiry.</p>
+      <p id="rmsg" class="rmsg"></p>
+    </form>
+  </div>
+</section>
+
 <section id="why-book" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -416,6 +452,46 @@
       entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, {threshold: 0.12});
     els.forEach(function(e){ io.observe(e); });
+  })();
+
+  // Training request form — email via FormSubmit, then hand off to WhatsApp
+  (function(){
+    var form = document.getElementById('requestForm');
+    if (!form) return;
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var btn = document.getElementById('rsubmit');
+      var msg = document.getElementById('rmsg');
+      var v = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      var data = {
+        name: v('rname'), email: v('remail'), phone: v('rphone'), company: v('rcompany') || '-',
+        training_wanted: v('rwant'), training_format: v('rhow'),
+        _subject: 'New training request — Dove Digital Hub website',
+        _template: 'table', _captcha: 'false'
+      };
+      var waText = 'Hello Dove Digital Hub — training request\n\n' +
+        'Name: ' + data.name + '\nEmail: ' + data.email + '\nPhone: ' + data.phone +
+        '\nCompany: ' + data.company + '\n\nTraining wanted: ' + data.training_wanted +
+        '\nHow: ' + data.training_format;
+      var waLink = 'https://wa.me/2348081675800?text=' + encodeURIComponent(waText);
+      btn.disabled = true; btn.textContent = 'Sending...'; msg.textContent = '';
+      try {
+        var r = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (r.ok) {
+          msg.innerHTML = 'Request sent ✅ &nbsp;<a href="' + waLink + '" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">Tap here to send it on WhatsApp →</a>';
+        } else {
+          msg.innerHTML = 'Email could not be sent — <a href="' + waLink + '" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">send it on WhatsApp →</a>';
+        }
+      } catch (err) {
+        msg.innerHTML = 'Email could not be sent — <a href="' + waLink + '" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">send it on WhatsApp →</a>';
+      }
+      try { var w = window.open(waLink, '_blank'); if (!w) { /* popup blocked — link above */ } } catch (e2) {}
+      btn.disabled = false; btn.textContent = 'Submit request';
+    });
   })();
 </script>
 </body>
